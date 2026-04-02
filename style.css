@@ -1,0 +1,131 @@
+/* --- 1. Variables et Bases --- */
+:root {
+    --blue-dark: #002c5c;
+    --blue-light: #0076ad;
+    --text-color: #333;
+    --bg-light: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 2. En-tête (Header) --- */
+.uni-header {
+    background: var(--blue-dark);
+    color: white;
+    padding: 30px 0;
+    text-align: center; /* Centre le titre USTM comme demandé */
+}
+
+.logo h1 { margin: 0; font-size: 2.2em; }
+.logo span {
+    font-weight: 300;
+    font-size: 0.6em;
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- 3. Navigation Principale --- */
+.main-nav {
+    background: #eeeeee;
+    border-bottom: 2px solid #dddddd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex; /* Aligne Accueil, Département, etc. en ligne */
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- FIX IMPORTANT : Le Parent du Dropdown --- */
+.dropdown {
+    position: relative; /* Indispensable pour que le sous-menu se place dessous */
+}
+
+.nav-list > li > a {
+    text-decoration: none;
+    color: var(--blue-dark);
+    padding: 15px 25px;
+    display: block;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-list > li > a:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- 4. Sous-menus (Dropdown) - Version Verticale --- */
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    top: 100%; /* Se place pile sous le menu */
+    left: 0;
+    background-color: #ffffff;
+    min-width: 260px;
+    padding: 15px;
+    border-radius: 0 0 10px 10px; /* Arrondi uniquement en bas */
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+    z-index: 2000;
+    
+    /* On s'assure que c'est une colonne */
+    flex-direction: column;
+    list-style: none;
+}
+
+/* --- 5. Boutons du sous-menu --- */
+.sub-btn {
+    display: block; /* Force l'alignement VERTICAL */
+    width: 100%;    /* Prend toute la largeur de la boîte blanche */
+    box-sizing: border-box; /* Évite que le padding dépasse */
+    color: #333 !important;
+    background-color: #f8f9fa;
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.sub-btn:hover {
+    background-color: var(--blue-light);
+    color: white !important;
+    transform: translateX(8px); /* Petit effet de décalage */
+}
+
+/* Affiche le menu au survol */
+.dropdown:hover .dropdown-content {
+    display: flex; /* Utilise flex-direction column défini plus haut */
+}
+
+/* --- 6. Hero Banner --- */
+.hero-banner {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
